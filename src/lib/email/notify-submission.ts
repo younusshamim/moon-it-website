@@ -1,7 +1,7 @@
 import { Resend } from "resend";
 
 // Where submission notifications are delivered.
-const NOTIFY_TO = "moon69032@gmail.com";
+const NOTIFY_TO = "info@moonitfeni.com";
 
 // `from` must be a Resend-verified domain to reach external inboxes. Falls back
 // to Resend's shared test sender (only delivers to the account owner's email).

@@ -63,7 +63,7 @@ const Address = () => {
               <p className="font-bold text-lg">ই-মেইল-</p>
               <div className="flex gap-3 items-center mb-3">
                 <MdEmail className="text-2xl" />
-                <a href="mailto:moon69032@gmail.com">moon69032@gmail.com</a>
+                <a href="mailto:info@moonitfeni.com">info@moonitfeni.com</a>
               </div>
             </StaggerItem>
           </StaggerContainer>

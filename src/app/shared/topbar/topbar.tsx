@@ -14,7 +14,7 @@ const TopBar = () => {
 
           <div className="flex items-center gap-2">
             <MdEmail className="text-lg" />
-            <a href="mailto:moon69032@gmail.com">moon69032@gmail.com</a>
+            <a href="mailto:info@moonitfeni.com">info@moonitfeni.com</a>
           </div>
         </div>
       </Container>

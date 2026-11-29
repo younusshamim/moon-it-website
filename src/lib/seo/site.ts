@@ -31,7 +31,7 @@ export const BUSINESS = {
   ],
   phones: ["+8801785882381", "+8801820008479"],
   phonesDisplay: ["01785-882381", "01820-008479"],
-  email: "moon69032@gmail.com",
+  email: "info@moonitfeni.com",
   address: {
     streetBn: "শরিফা প্লাজা ৩য় তলা (জনতা ব্যাংকের উপরে), রেল গেইট",
     streetEn: "Sharifa Plaza, 3rd Floor (Above Janata Bank), Rail Gate",
