@@ -19,6 +19,7 @@ export const formatDiscountAmount = (discount: CourseDiscount) => {
 
 export type EffectivePrice = {
   fee: number;
+  /** The price to charge right now: equals `fee` when no discount is active. */
   feeAfterDiscount: number;
   isDiscountActive: boolean;
   discount?: CourseDiscount;
@@ -26,10 +27,10 @@ export type EffectivePrice = {
 
 export const getEffectivePrice = (pricing: CoursePricing): EffectivePrice => {
   const { fee, discount } = pricing;
-  const feeAfterDiscount = calculateFeeAfterDiscount(fee, discount);
+  const discountedFee = calculateFeeAfterDiscount(fee, discount);
 
   let isDiscountActive = false;
-  if (discount && feeAfterDiscount > 0 && feeAfterDiscount < fee) {
+  if (discount && discountedFee > 0 && discountedFee < fee) {
     if (discount.endDate) {
       // `endDate` is a date-only string. Pin it to Bangladesh time so the server
       // and every browser agree on when the offer ends.
@@ -39,6 +40,8 @@ export const getEffectivePrice = (pricing: CoursePricing): EffectivePrice => {
       isDiscountActive = true;
     }
   }
+
+  const feeAfterDiscount = isDiscountActive ? discountedFee : fee;
 
   return { fee, feeAfterDiscount, isDiscountActive, discount };
 };
