@@ -18,7 +18,7 @@ export const curriculumModule = defineType({
       title: "Topics",
       type: "array",
       of: [defineArrayMember({ type: "string" })],
-      validation: (rule) => rule.min(1),
+      validation: (rule) => rule.required().min(1),
     }),
   ],
   preview: {

@@ -33,7 +33,7 @@ export const COURSE_BY_SLUG_QUERY = defineQuery(`
     descriptionParagraphs,
     youtubeUrl,
     features,
-    curriculum[]{ title, topics },
+    curriculum[]{ title, "topics": coalesce(topics, []) },
     "instructors": instructors[]->{
       "id": slug.current,
       name,
