@@ -29,7 +29,7 @@ export type Instructor = {
   id?: string; // slug — stable identifier from Sanity
   name: string;
   picture: string; // resolved image URL (Sanity CDN)
-  highlights: string[]; // experience/education/etc. — rendered "·"-separated, no labels
+  highlights: string[]; // experience/education/etc. lines, shown without labels
 };
 
 export type Course = {

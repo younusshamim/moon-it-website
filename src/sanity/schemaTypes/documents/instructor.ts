@@ -33,7 +33,7 @@ export const instructor = defineType({
       type: "array",
       of: [defineArrayMember({ type: "string" })],
       description:
-        'Experience / expertise lines. Rendered "·"-separated, no labels.',
+        "Experience / expertise lines, shown without labels.",
       validation: (rule) => rule.min(1),
     }),
     defineField({
