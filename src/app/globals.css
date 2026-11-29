@@ -127,11 +127,40 @@
   margin-top: 1rem;
 }
 
+/* A wide gap above a heading and a tight one below it, so each heading reads
+   as one group with its own content. */
 .rich-content h2,
 .rich-content h3 {
+  position: relative;
+  padding-left: 0.875rem;
   font-weight: 700;
+  line-height: 1.45;
   color: hsl(var(--foreground-dark));
-  margin-top: 1.75rem;
+  margin-top: 2.5rem;
+}
+
+.rich-content h2::before,
+.rich-content h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  bottom: 0.2em;
+  width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(
+    to bottom,
+    hsl(var(--primary-lighter)),
+    hsl(var(--primary))
+  );
+}
+
+.rich-content > :is(h2, h3) + * {
+  margin-top: 0.625rem;
+}
+
+.rich-content > :first-child {
+  margin-top: 0;
 }
 
 .rich-content h2 {
