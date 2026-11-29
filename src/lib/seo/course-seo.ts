@@ -2,7 +2,7 @@ import type { CategoryName } from "@/data/categories";
 import { convertToBanglaNumber } from "@/lib/utils";
 import type { Course } from "@/types/course";
 import { courseStartingFee } from "./json-ld";
-import { BUSINESS, fullAddressBn, fullAddressEn } from "./site";
+import { BUSINESS } from "./site";
 
 /**
  * English course names for the current catalogue. Editors can override any of
@@ -94,50 +94,4 @@ export const courseKeywords = (course: Course) => {
     "Moon IT Feni",
     "মুন আইটি ফেনী",
   ];
-};
-
-export type Faq = { question: string; answer: string };
-
-/**
- * Bilingual FAQs for a course page. Editor-written FAQs from Studio come first;
- * the generated ones are built only from facts already in the course data.
- */
-export const courseFaqs = (course: Course): Faq[] => {
-  const en = courseEnglishName(course);
-  const fee = courseStartingFee(course);
-  const faqs: Faq[] = [...(course.faqs ?? [])];
-
-  faqs.push({
-    question: `ফেনীতে ${course.name} কোর্স কোথায় করা যায়?`,
-    answer: `ফেনীতে ${course.name} কোর্স করতে পারেন ${BUSINESS.nameBn}-এ। ঠিকানা: ${fullAddressBn} যোগাযোগ: ${BUSINESS.phonesDisplay.join(", ")}।`,
-  });
-
-  if (fee) {
-    faqs.push({
-      question: `মুন আইটি ফেনীতে ${course.name} কোর্সের ফি কত?`,
-      answer: `${course.name} কোর্সের ফি বর্তমানে ৳${convertToBanglaNumber(fee)} থেকে শুরু। চলমান ডিসকাউন্ট ও কিস্তির বিস্তারিত জানতে কল করুন ${BUSINESS.phonesDisplay[0]} নম্বরে।`,
-    });
-  }
-
-  if (course.isAffiliated) {
-    faqs.push({
-      question: `${course.name} কোর্স শেষে কি সরকারি সার্টিফিকেট পাওয়া যাবে?`,
-      answer:
-        "হ্যাঁ। মুন আইটি বাংলাদেশ কারিগরি শিক্ষা বোর্ড (BTEB কোড- ৬৯০৩২) অনুমোদিত প্রতিষ্ঠান, এই কোর্সের সার্টিফিকেট সরকার স্বীকৃত ও জাতীয়ভাবে গ্রহণযোগ্য।",
-    });
-  }
-
-  faqs.push({
-    question: `Where can I learn ${en} in Feni?`,
-    answer: `You can join the ${en} course at ${BUSINESS.nameEn}, ${fullAddressEn}. Call ${BUSINESS.phonesDisplay.join(" or ")} for admission.`,
-  });
-
-  if (fee) {
-    faqs.push({
-      question: `What is the ${en} course fee in Feni?`,
-      answer: `The ${en} course at Moon IT Feni currently starts from ৳${fee.toLocaleString("en-US")} (BDT). Call ${BUSINESS.phonesDisplay[0]} for current discounts and installment options.`,
-    });
-  }
-
-  return faqs;
 };

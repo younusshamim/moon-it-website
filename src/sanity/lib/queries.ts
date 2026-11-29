@@ -45,8 +45,7 @@ export const COURSE_BY_SLUG_QUERY = defineQuery(`
     nameEn,
     seoTitle,
     seoDescription,
-    seoKeywords,
-    "faqs": faqs[defined(question) && defined(answer)]{ question, answer }
+    seoKeywords
   }
 `);
 

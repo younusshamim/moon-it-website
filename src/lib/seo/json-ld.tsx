@@ -95,18 +95,6 @@ export const breadcrumbJsonLd = (
   })),
 });
 
-export const faqJsonLd = (
-  faqs: { question: string; answer: string }[],
-): JsonLdObject => ({
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.question,
-    acceptedAnswer: { "@type": "Answer", text: faq.answer },
-  })),
-});
-
 /** All selectable prices of a course (the single price or every variation). */
 const coursePrices = (course: Course) => {
   if (course.priceModel === "variations" && course.variations?.length) {

@@ -56,7 +56,6 @@ export type Course = {
   seoTitle?: string;
   seoDescription?: string;
   seoKeywords?: string[];
-  faqs?: { question: string; answer: string }[];
 };
 
 /** Lightweight course shape used by the admission + seminar dropdowns. */

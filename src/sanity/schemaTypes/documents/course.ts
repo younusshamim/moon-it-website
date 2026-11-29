@@ -190,7 +190,7 @@ export const course = defineType({
       type: "string",
       group: "seo",
       description:
-        'English course name, e.g. "Graphic Design". Used in the English half of the page title ("… Course in Feni") and in English FAQs.',
+        'English course name, e.g. "Graphic Design". Used in the English half of the page title ("… Course in Feni").',
     }),
     defineField({
       name: "seoTitle",
@@ -220,36 +220,6 @@ export const course = defineType({
       options: { layout: "tags" },
       description:
         'Extra search phrases, e.g. "ফেনীতে ফ্রিল্যান্সিং কোর্স". Feni keywords are already generated.',
-    }),
-    defineField({
-      name: "faqs",
-      title: "FAQs",
-      type: "array",
-      group: "seo",
-      description:
-        "Questions students ask (Bangla or English). Shown on the course page and eligible for Google FAQ results.",
-      of: [
-        defineArrayMember({
-          type: "object",
-          name: "faq",
-          fields: [
-            defineField({
-              name: "question",
-              title: "Question",
-              type: "string",
-              validation: (rule) => rule.required(),
-            }),
-            defineField({
-              name: "answer",
-              title: "Answer",
-              type: "text",
-              rows: 3,
-              validation: (rule) => rule.required(),
-            }),
-          ],
-          preview: { select: { title: "question", subtitle: "answer" } },
-        }),
-      ],
     }),
     defineField({
       name: "order",

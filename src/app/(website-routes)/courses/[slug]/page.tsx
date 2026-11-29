@@ -2,24 +2,17 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CourseAbout from "@/app/pages/course-details/course-about/course-about";
 import CourseCurriculum from "@/app/pages/course-details/course-curriculum/course-curriculum";
-import CourseFaq from "@/app/pages/course-details/course-faq/course-faq";
 import CourseHero from "@/app/pages/course-details/course-hero/course-hero";
 import CourseInstructors from "@/app/pages/course-details/course-instructors/course-instructors";
 import { categoryList } from "@/data/categories";
 import { getCourseBySlug, getCourseSlugs } from "@/data/course-list";
 import {
   courseEnglishName,
-  courseFaqs,
   courseKeywords,
   courseSeoDescription,
   courseSeoTitle,
 } from "@/lib/seo/course-seo";
-import {
-  breadcrumbJsonLd,
-  courseJsonLd,
-  faqJsonLd,
-  JsonLd,
-} from "@/lib/seo/json-ld";
+import { breadcrumbJsonLd, courseJsonLd, JsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 type PropsTypes = {
@@ -65,8 +58,6 @@ const Course = async ({ params }: PropsTypes) => {
     (category) => category.name === course.category,
   )?.label;
 
-  const faqs = courseFaqs(course);
-
   return (
     <>
       <JsonLd
@@ -77,7 +68,6 @@ const Course = async ({ params }: PropsTypes) => {
             { name: "কোর্স সমূহ", path: "/courses" },
             { name: course.name, path: `/courses/${course.slug}` },
           ]),
-          faqJsonLd(faqs),
         ]}
       />
       <CourseHero course={course} categoryLabel={categoryLabel} />
@@ -86,7 +76,6 @@ const Course = async ({ params }: PropsTypes) => {
       {course.instructors && (
         <CourseInstructors instructors={course.instructors} />
       )}
-      <CourseFaq faqs={faqs} />
     </>
   );
 };
