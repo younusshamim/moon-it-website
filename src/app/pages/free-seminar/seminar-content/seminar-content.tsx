@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import GradientText from "@/components/gradient-text";
 import SeminarForm from "./seminar-form";
 
@@ -13,7 +14,12 @@ const SeminarContent = () => {
         জানিয়ে দিবেন।
       </h2>
 
-      <SeminarForm />
+      {/* The form reads `?courseId`, so it renders on the client; the rest of the page is static. */}
+      <Suspense
+        fallback={<div className="min-h-[540px] lg:min-h-[390px]" aria-busy />}
+      >
+        <SeminarForm />
+      </Suspense>
     </div>
   );
 };

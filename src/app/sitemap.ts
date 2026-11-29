@@ -15,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/about-us` },
     { url: `${baseUrl}/contact` },
     { url: `${baseUrl}/free-seminar` },
+    { url: `${baseUrl}/photo-gallery` },
     ...courseEntries,
   ];
 }

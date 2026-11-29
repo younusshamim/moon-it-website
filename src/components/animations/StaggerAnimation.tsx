@@ -34,7 +34,6 @@ export const StaggerContainer = ({
 
   return (
     <motion.div
-      key={Math.random()}
       variants={container}
       initial="hidden"
       whileInView="show"

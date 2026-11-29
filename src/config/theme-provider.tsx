@@ -4,11 +4,8 @@ import {
   ThemeProvider as NextThemeProvider,
   type ThemeProviderProps,
 } from "next-themes";
-import { useIsMounted } from "@/hooks/use-is-mounted";
 
 export function ThemeProvider({ children }: ThemeProviderProps) {
-  const isMounted = useIsMounted();
-
   return (
     <NextThemeProvider
       attribute="class"
@@ -16,7 +13,7 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
       enableSystem
       disableTransitionOnChange
     >
-      {isMounted && children}
+      {children}
     </NextThemeProvider>
   );
 }

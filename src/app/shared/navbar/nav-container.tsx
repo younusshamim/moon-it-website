@@ -15,11 +15,14 @@ import { cn } from "@/lib/utils";
 import ThemeSwitcher from "./theme-switcher";
 
 type PropsType = {
-  logoWidth?: number;
+  logoClassName?: string;
   mobileNavClassNames?: string;
 };
 
-const NavContainer = ({ logoWidth, mobileNavClassNames }: PropsType) => {
+const NavContainer = ({
+  logoClassName,
+  mobileNavClassNames,
+}: PropsType) => {
   const pathname = usePathname();
   const [navOpen, setNavOpen] = useState(false);
   const router = useRouter();
@@ -41,8 +44,9 @@ const NavContainer = ({ logoWidth, mobileNavClassNames }: PropsType) => {
           <Image
             src="/logo/logo.png"
             alt="Moon IT Logo"
-            width={logoWidth}
-            height="60"
+            width={150}
+            height={50}
+            className={cn("h-auto", logoClassName)}
           />
         </Link>
 

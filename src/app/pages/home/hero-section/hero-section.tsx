@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { BsStars } from "react-icons/bs";
 import { MdOutlineComputer } from "react-icons/md";
-import FadeUpScroll from "@/components/animations/FadeUpScroll";
 import Container from "@/components/container";
 import GradientText from "@/components/gradient-text";
 import PrimaryButton from "@/components/primary-button";
@@ -72,16 +71,14 @@ const HeroSection = ({ data }: PropsTypes) => {
           </div>
         </div>
 
-        <FadeUpScroll
-          className="w-full lg:w-1/2 z-40"
-          transition={{ duration: 0.3 }}
-        >
+        {/* No entrance animation: this is the LCP image and must paint immediately. */}
+        <div className="w-full lg:w-1/2 z-40">
           <HeroMedia
             thumbnail={hero.thumbnail}
             name="Moon IT"
             youtubeUrl={hero.youtubeUrl}
           />
-        </FadeUpScroll>
+        </div>
       </Container>
     </div>
   );

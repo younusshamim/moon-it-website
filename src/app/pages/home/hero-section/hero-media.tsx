@@ -47,7 +47,8 @@ const HeroMedia = ({
             fill
             src={thumbnail}
             alt={name}
-            priority
+            loading="eager"
+            fetchPriority="high"
           />
 
           {embedUrl && (

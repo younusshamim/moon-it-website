@@ -1,14 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import sizes from "@/constants/screen-size";
-import useMediaQuery from "@/hooks/use-media-query";
 import { cn } from "@/lib/utils";
 import NavContainer from "./nav-container";
 
 const Navbar = () => {
   const [fixedNavbar, setFixedNavbar] = useState(false);
-  const isSmScreen = useMediaQuery(`(max-width: ${sizes.lg}px)`);
 
   const changeBackground: any = () => {
     setFixedNavbar(window.scrollY >= 1 ? true : false);
@@ -28,8 +25,8 @@ const Navbar = () => {
       })}
     >
       <NavContainer
-        logoWidth={
-          isSmScreen ? (fixedNavbar ? 120 : 130) : fixedNavbar ? 130 : 150
+        logoClassName={
+          fixedNavbar ? "w-[120px] lg:w-[130px]" : "w-[130px] lg:w-[150px]"
         }
         mobileNavClassNames={
           fixedNavbar

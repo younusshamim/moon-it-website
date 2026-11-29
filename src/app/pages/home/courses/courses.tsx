@@ -45,7 +45,8 @@ const Courses = ({ courses: courseList }: { courses: Course[] }) => {
           setSelected={setSelectedCategory}
         />
 
-        <StaggerContainer>
+        {/* Keyed so each tab's cards replay the entrance animation. */}
+        <StaggerContainer key={`grid-${selectedCategory}`}>
           <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-6">
             {courses.map((course) => {
               return (

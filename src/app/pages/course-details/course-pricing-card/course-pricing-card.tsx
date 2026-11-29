@@ -1,6 +1,6 @@
 "use client";
 
-import { format } from "date-fns";
+import { format, parseISO } from "date-fns";
 import { useMemo, useState } from "react";
 import { MdCall } from "react-icons/md";
 import AffiliationBadge from "@/app/shared/affiliation/affiliation-badge";
@@ -107,7 +107,7 @@ const CoursePricingCard = ({ course }: { course: Course }) => {
                 অফার শেষ{" "}
                 <NumSpan>
                   {convertToBanglaNumber(
-                    format(new Date(effective.discount.endDate), "dd/MM/yyyy"),
+                    format(parseISO(effective.discount.endDate), "dd/MM/yyyy"),
                   )}
                 </NumSpan>{" "}
                 তারিখে।
