@@ -3,6 +3,8 @@
  *  - https://www.youtube.com/watch?v=ID
  *  - https://youtu.be/ID
  *  - https://www.youtube.com/embed/ID
+ *  - https://www.youtube.com/shorts/ID
+ *  - https://www.youtube.com/live/ID
  * Returns null when the id cannot be parsed.
  */
 export const getYoutubeId = (url: string): string | null => {
@@ -13,6 +15,8 @@ export const getYoutubeId = (url: string): string | null => {
     /(?:youtube\.com\/watch\?v=)([\w-]{11})(?![\w-])/,
     /(?:youtu\.be\/)([\w-]{11})(?![\w-])/,
     /(?:youtube\.com\/embed\/)([\w-]{11})(?![\w-])/,
+    /(?:youtube\.com\/shorts\/)([\w-]{11})(?![\w-])/,
+    /(?:youtube\.com\/live\/)([\w-]{11})(?![\w-])/,
   ];
 
   for (const pattern of patterns) {
@@ -48,3 +52,14 @@ export const getYoutubeEmbedUrl = (
 
   return `https://www.youtube-nocookie.com/embed/${id}?${params.toString()}`;
 };
+
+/** True for `youtube.com/shorts/…` links, which are vertical (9:16) videos. */
+export const isYoutubeShort = (url: string): boolean =>
+  /youtube\.com\/shorts\//.test(url);
+
+/**
+ * Static thumbnail for a video id. `hqdefault` exists for every video
+ * (`maxresdefault` does not), so it is the safe default.
+ */
+export const getYoutubeThumbnail = (id: string): string =>
+  `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;

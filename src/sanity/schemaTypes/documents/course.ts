@@ -18,6 +18,7 @@ export const course = defineType({
     { name: "content", title: "Content", default: true },
     { name: "pricing", title: "Pricing" },
     { name: "details", title: "Details" },
+    { name: "videos", title: "Videos" },
     { name: "seo", title: "SEO" },
   ],
   fields: [
@@ -181,6 +182,16 @@ export const course = defineType({
       description:
         "Whether the course is affiliated with a partner organization.",
       initialValue: false,
+    }),
+    // Videos
+    defineField({
+      name: "videos",
+      title: "Course Videos",
+      type: "array",
+      group: "videos",
+      of: [defineArrayMember({ type: "courseVideo" })],
+      description:
+        "Selected YouTube videos shown on the course page (reviews, class activities, demo classes, promos …). Drag to reorder — the first landscape video is featured.",
     }),
     // SEO — every field is optional; Feni-targeted Bangla + English defaults
     // are generated from the course data when these are left empty.

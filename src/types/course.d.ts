@@ -32,6 +32,15 @@ export type Instructor = {
   highlights: string[]; // experience/education/etc. lines, shown without labels
 };
 
+export type CourseVideo = {
+  _key: string; // Sanity array key — stable React key
+  title: string;
+  youtubeUrl: string;
+  label?: string; // free-form type tag, e.g. "স্টুডেন্ট রিভিউ" — becomes a filter chip
+  isVertical?: boolean; // manual override; /shorts/ links are detected automatically
+  thumbnail?: string; // custom cover (Sanity CDN); falls back to the YouTube thumbnail
+};
+
 export type Course = {
   _id?: string; // Sanity document id
   id: string; // slug — used as the admission/enrollment identifier
@@ -49,6 +58,7 @@ export type Course = {
   curriculum?: CurriculumModule[]; // flat list of modules (no week/day labels)
   instructors?: Instructor[]; // one or more course instructors
   about?: PortableTextBlock[]; // rich text (Portable Text) from Sanity
+  videos?: CourseVideo[]; // curated YouTube videos for the course page showcase
   isAffiliated?: boolean; // whether the course is affiliated with a partner organization
   _updatedAt?: string; // last edit in Sanity — sitemap lastModified
   // SEO (all optional — sensible Feni-targeted fallbacks are generated)

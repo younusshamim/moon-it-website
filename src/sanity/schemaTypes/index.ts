@@ -9,6 +9,7 @@ import { seminarSubmission } from "./documents/seminarSubmission";
 import { courseDiscount } from "./objects/courseDiscount";
 import { coursePricing } from "./objects/coursePricing";
 import { courseVariation } from "./objects/courseVariation";
+import { courseVideo } from "./objects/courseVideo";
 import { curriculumModule } from "./objects/curriculumModule";
 
 export const schema: { types: SchemaTypeDefinition[] } = {
@@ -24,6 +25,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     coursePricing,
     courseDiscount,
     courseVariation,
+    courseVideo,
     curriculumModule,
   ],
 };

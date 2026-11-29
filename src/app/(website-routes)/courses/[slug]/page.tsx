@@ -4,6 +4,7 @@ import CourseAbout from "@/app/pages/course-details/course-about/course-about";
 import CourseCurriculum from "@/app/pages/course-details/course-curriculum/course-curriculum";
 import CourseHero from "@/app/pages/course-details/course-hero/course-hero";
 import CourseInstructors from "@/app/pages/course-details/course-instructors/course-instructors";
+import CourseVideos from "@/app/pages/course-details/course-videos/course-videos";
 import { categoryList } from "@/data/categories";
 import { getCourseBySlug, getCourseSlugs } from "@/data/course-list";
 import {
@@ -72,6 +73,7 @@ const Course = async ({ params }: PropsTypes) => {
       />
       <CourseHero course={course} categoryLabel={categoryLabel} />
       <CourseAbout course={course} />
+      <CourseVideos course={course} />
       {course.curriculum && <CourseCurriculum curriculum={course.curriculum} />}
       {course.instructors && (
         <CourseInstructors instructors={course.instructors} />

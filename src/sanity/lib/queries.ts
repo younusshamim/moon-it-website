@@ -41,6 +41,14 @@ export const COURSE_BY_SLUG_QUERY = defineQuery(`
       highlights
     },
     about,
+    "videos": videos[defined(youtubeUrl)]{
+      _key,
+      title,
+      youtubeUrl,
+      label,
+      isVertical,
+      "thumbnail": thumbnail.asset->url
+    },
     _updatedAt,
     nameEn,
     seoTitle,
