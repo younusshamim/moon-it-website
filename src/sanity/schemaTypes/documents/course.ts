@@ -18,6 +18,7 @@ export const course = defineType({
     { name: "content", title: "Content", default: true },
     { name: "pricing", title: "Pricing" },
     { name: "details", title: "Details" },
+    { name: "seo", title: "SEO" },
   ],
   fields: [
     defineField({
@@ -180,6 +181,75 @@ export const course = defineType({
       description:
         "Whether the course is affiliated with a partner organization.",
       initialValue: false,
+    }),
+    // SEO — every field is optional; Feni-targeted Bangla + English defaults
+    // are generated from the course data when these are left empty.
+    defineField({
+      name: "nameEn",
+      title: "English Name",
+      type: "string",
+      group: "seo",
+      description:
+        'English course name, e.g. "Graphic Design". Used in the English half of the page title ("… Course in Feni") and in English FAQs.',
+    }),
+    defineField({
+      name: "seoTitle",
+      title: "SEO Title (override)",
+      type: "string",
+      group: "seo",
+      description:
+        'Leave empty to use "<name> কোর্স ফেনী | <English name> Course in Feni - Moon IT". Used as the full page title, so include Feni and Moon IT.',
+      validation: (rule) => rule.max(90),
+    }),
+    defineField({
+      name: "seoDescription",
+      title: "SEO Description (override)",
+      type: "text",
+      rows: 3,
+      group: "seo",
+      description:
+        "Google snippet text. Mention Feni and the course in Bangla and English. Leave empty to generate one from the brief description.",
+      validation: (rule) => rule.max(320),
+    }),
+    defineField({
+      name: "seoKeywords",
+      title: "Extra Keywords",
+      type: "array",
+      group: "seo",
+      of: [defineArrayMember({ type: "string" })],
+      options: { layout: "tags" },
+      description:
+        'Extra search phrases, e.g. "ফেনীতে ফ্রিল্যান্সিং কোর্স". Feni keywords are already generated.',
+    }),
+    defineField({
+      name: "faqs",
+      title: "FAQs",
+      type: "array",
+      group: "seo",
+      description:
+        "Questions students ask (Bangla or English). Shown on the course page and eligible for Google FAQ results.",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "faq",
+          fields: [
+            defineField({
+              name: "question",
+              title: "Question",
+              type: "string",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "answer",
+              title: "Answer",
+              type: "text",
+              rows: 3,
+              validation: (rule) => rule.required(),
+            }),
+          ],
+          preview: { select: { title: "question", subtitle: "answer" } },
+        }),
+      ],
     }),
     defineField({
       name: "order",

@@ -1,69 +1,71 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import { Toaster } from "react-hot-toast";
 import NextProgress from "@/components/next-progress";
 import { ThemeProvider } from "@/config/theme-provider";
 import { HindSiliguri } from "@/lib/fonts/fonts";
+import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo/json-ld";
+import {
+  BUSINESS,
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  SITE_KEYWORDS,
+  SITE_URL,
+} from "@/lib/seo/site";
 import "./globals.css";
 
 // import InitialPopup from "@/components/initial-popup";
 
-const inter = Inter({ subsets: ["latin"] });
-
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "মুন আইটি - Best Computer & Language Training in Feni | Moon IT",
+    default: DEFAULT_TITLE,
     template: "%s - মুন আইটি | Moon IT",
   },
-  description:
-    "মুন আইটি বৃহত্তর ফেনী/নোয়াখালীতে সর্বোচ্চ আসন ও ডিপার্টমেন্ট সমৃদ্ধ ট্রেনিং ইনস্টিটিউট। অভিজ্ঞ মেন্টর আর আপডেটেড কারিকুলাম নিয়ে ‘মুন আইটি’ প্রস্তুত আপনার ক্যারিয়ার গড়ার অগ্রযাত্রায়। যোগাযোগ- 01785882381 | মুন আইটি ট্রেনিং ইনস্টিটিউট - Moon IT Training Institute",
-  keywords: [
-    "Moon IT",
-    "Moon IT training",
-    "Moon IT training institute",
-    "Moon IT Feni",
-    "Moon IT training institute Feni",
-    "MoonIT",
-    "MoonIT Feni",
-    "মুন আইটি",
-    "মুন আইটি ফেনী",
-    "মুন আইটি ট্রেনিং",
-    "মুন আইটি ট্রেনিং ইনস্টিটিউট",
-    "মুন আইটি ফেনী ট্রেনিং",
-    "মুন আইটি ট্রেনিং ইনস্টিটিউট ফেনী",
-    "best computer training center in Feni",
-    "top computer training institute in Feni",
-    "computer training Feni",
-    "language training Feni",
-    "IT courses Feni",
-    "graphics design",
-    "digital marketing",
-    "AutoCAD",
-    "office application",
-    "networking",
-    "web development",
-    "web design",
-    "spoken English",
-    "Arabic language",
-    "Korean language",
-    "Japanese language",
-    "German language",
-    "fine arts in Feni",
-    "ICT in Feni",
-    "1-year diploma in fine arts in Feni",
-    "1-year diploma in ICT in Feni",
-    "1-year diploma course in Feni",
-  ],
+  description: DEFAULT_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
+  applicationName: BUSINESS.nameEn,
+  authors: [{ name: BUSINESS.nameEn, url: SITE_URL }],
+  creator: BUSINESS.nameEn,
+  publisher: BUSINESS.nameEn,
+  category: "education",
+  alternates: { canonical: "/" },
+  formatDetection: { telephone: true, address: true, email: true },
   openGraph: {
-    images: [
-      {
-        url: `${process.env.NEXT_PUBLIC_BASE_URL}/og/opengraph-image.png`,
-        width: 1200,
-        height: 630,
-        alt: "Moon IT training institute",
-      },
-    ],
+    type: "website",
+    siteName: `${BUSINESS.nameBn} | ${BUSINESS.nameEn}`,
+    locale: "bn_BD",
+    alternateLocale: ["en_US"],
+    url: "/",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  // Paste the verification codes from Google Search Console / Bing Webmaster
+  // Tools into these env vars (Vercel → Settings → Environment Variables).
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
+  other: {
+    "geo.placename": "Feni, Bangladesh",
   },
 };
 
@@ -72,17 +74,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       // 💡 Prevent next-themes hydration warning
       suppressHydrationWarning
-      lang="en"
+      lang="bn"
     >
-      <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-      </head>
-
       <body
         // 💡 Prevent hydration warnings caused by third-party extensions, such as Grammarly.
         suppressHydrationWarning
         className={`${HindSiliguri.className} font-medium bg-background`}
       >
+        <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <ThemeProvider>
           <NextProgress />
           <Toaster />

@@ -50,6 +50,13 @@ export type Course = {
   instructors?: Instructor[]; // one or more course instructors
   about?: PortableTextBlock[]; // rich text (Portable Text) from Sanity
   isAffiliated?: boolean; // whether the course is affiliated with a partner organization
+  _updatedAt?: string; // last edit in Sanity — sitemap lastModified
+  // SEO (all optional — sensible Feni-targeted fallbacks are generated)
+  nameEn?: string; // English course name, e.g. "Graphic Design"
+  seoTitle?: string;
+  seoDescription?: string;
+  seoKeywords?: string[];
+  faqs?: { question: string; answer: string }[];
 };
 
 /** Lightweight course shape used by the admission + seminar dropdowns. */

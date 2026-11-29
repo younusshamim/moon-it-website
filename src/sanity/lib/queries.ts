@@ -40,11 +40,26 @@ export const COURSE_BY_SLUG_QUERY = defineQuery(`
       "picture": picture.asset->url,
       highlights
     },
-    about
+    about,
+    _updatedAt,
+    nameEn,
+    seoTitle,
+    seoDescription,
+    seoKeywords,
+    "faqs": faqs[defined(question) && defined(answer)]{ question, answer }
   }
 `);
 
-/** Just the slugs — for generateStaticParams and the sitemap. */
+/** Slug, last edit and thumbnail of every course — for the sitemap. */
+export const COURSE_SITEMAP_QUERY = defineQuery(`
+  *[_type == "course" && defined(slug.current)]{
+    "slug": slug.current,
+    _updatedAt,
+    "thumbnail": thumbnail.asset->url
+  }
+`);
+
+/** Just the slugs — for generateStaticParams. */
 export const COURSE_SLUGS_QUERY = defineQuery(`
   *[_type == "course" && defined(slug.current)]{ "slug": slug.current }
 `);

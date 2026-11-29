@@ -9,12 +9,12 @@ const TopBar = () => {
         <div className="w-full flex items-center justify-between xl:justify-start gap-0 xl:gap-10  font-bold text-sm">
           <div className="flex items-center gap-2">
             <IoIosCall className="text-lg" />
-            <p>01785-882381</p>
+            <a href="tel:+8801785882381">01785-882381</a>
           </div>
 
           <div className="flex items-center gap-2">
             <MdEmail className="text-lg" />
-            <p>moon69032@gmail.com</p>
+            <a href="mailto:moon69032@gmail.com">moon69032@gmail.com</a>
           </div>
         </div>
       </Container>

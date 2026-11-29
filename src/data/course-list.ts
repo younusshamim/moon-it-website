@@ -3,6 +3,7 @@ import { cachedFetch } from "@/sanity/lib/fetch";
 import {
   COURSE_BY_SLUG_QUERY,
   COURSE_OPTIONS_QUERY,
+  COURSE_SITEMAP_QUERY,
   COURSE_SLUGS_QUERY,
   COURSES_QUERY,
 } from "@/sanity/lib/queries";
@@ -36,3 +37,10 @@ export const getCourseSlugs = async (): Promise<string[]> => {
   ]);
   return rows.map((row) => row.slug);
 };
+
+/** Slug, last edit and thumbnail of every course for the sitemap. */
+export const getCourseSitemapEntries = () =>
+  cachedFetch<{ slug: string; _updatedAt: string; thumbnail?: string }[]>(
+    COURSE_SITEMAP_QUERY,
+    ["course"],
+  );

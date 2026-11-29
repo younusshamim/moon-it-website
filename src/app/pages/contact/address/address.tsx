@@ -49,8 +49,12 @@ const Address = () => {
               <div className="flex gap-3 items-center mb-3">
                 <IoIosCall className="text-2xl" />
                 <div>
-                  <h2>01785-882381</h2>
-                  <h2>01820-008479</h2>
+                  <a className="block" href="tel:+8801785882381">
+                    01785-882381
+                  </a>
+                  <a className="block" href="tel:+8801820008479">
+                    01820-008479
+                  </a>
                 </div>
               </div>
             </StaggerItem>
@@ -59,7 +63,7 @@ const Address = () => {
               <p className="font-bold text-lg">ই-মেইল-</p>
               <div className="flex gap-3 items-center mb-3">
                 <MdEmail className="text-2xl" />
-                <p>moon69032@gmail.com</p>
+                <a href="mailto:moon69032@gmail.com">moon69032@gmail.com</a>
               </div>
             </StaggerItem>
           </StaggerContainer>
@@ -72,7 +76,7 @@ const Address = () => {
             src="/illustration/location (2).png"
             width={0}
             height={0}
-            alt="Address illustration"
+            alt="মুন আইটি ফেনীর ঠিকানা - Moon IT Feni location"
           />
         </div>
       </div>

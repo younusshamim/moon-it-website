@@ -2,6 +2,7 @@ import { FaCheck } from "react-icons/fa6";
 import AffiliationBadge from "@/app/shared/affiliation/affiliation-badge";
 import Container from "@/components/container";
 import LineShapes from "@/components/shapes/line-shapes";
+import { courseEnglishName } from "@/lib/seo/course-seo";
 import type { Course } from "@/types/course";
 import CoursePricingCard from "../course-pricing-card/course-pricing-card";
 
@@ -28,6 +29,10 @@ const CourseHero = ({
         <h1 className="text-3xl font-extrabold leading-tight text-foreground-dark lg:text-[2.6rem]">
           {name}
         </h1>
+
+        <p className="-mt-3 text-base font-semibold text-muted-foreground">
+          {courseEnglishName(course)} Course in Feni — ফেনী
+        </p>
 
         <div className="flex flex-col gap-3 text-justify text-[17px] leading-relaxed text-foreground">
           {descriptionParagraphs.map((paragraph) => (

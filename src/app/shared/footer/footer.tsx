@@ -17,7 +17,7 @@ const Footer = () => {
             <Image
               className="w-36 h-auto object-contain mb-5"
               src="/logo/logo.png"
-              alt="Moon IT Logo"
+              alt="মুন আইটি ফেনী - Moon IT Training Institute Feni logo"
               width="0"
               height="0"
               sizes="100vw"
@@ -27,6 +27,7 @@ const Footer = () => {
             <div className="flex gap-3 text-3xl">
               <a
                 href="https://www.facebook.com/moon69032"
+                aria-label="মুন আইটি ফেনী Facebook পেজ"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -35,6 +36,7 @@ const Footer = () => {
 
               <a
                 href="https://www.youtube.com/@MoonITFeni"
+                aria-label="মুন আইটি ফেনী YouTube চ্যানেল"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -57,7 +59,10 @@ const Footer = () => {
 
             <div className="flex gap-3 items-center">
               <IoIosCall className="text-2xl" />
-              <p className="text-lg">01785-882381, 01820-008479</p>
+              <p className="text-lg">
+                <a href="tel:+8801785882381">01785-882381</a>,{" "}
+                <a href="tel:+8801820008479">01820-008479</a>
+              </p>
             </div>
           </div>
 
@@ -84,15 +89,21 @@ const Footer = () => {
           <div className="hidden lg:block">
             <h3 className="font-bold text-xl mb-2">জনপ্রিয় কোর্স সমূহ-</h3>
             <div className="flex flex-col gap-1">
-              <p className="cursor-pointer">প্রফেশনাল গ্রাফিক ডিজাইন</p>
-              <p className="cursor-pointer">ডিজিটাল মার্কেটিং</p>
-              <p className="cursor-pointer">
-                ফাইন আর্টস (<span className="font-sans">১</span> বছর মেয়াদী)
-              </p>
-              <p className="cursor-pointer">
+              <Link href="/courses/graphic-design-with-freelancing">
+                প্রফেশনাল গ্রাফিক ডিজাইন
+              </Link>
+              <Link href="/courses/digital-marketing-with-freelancing">
+                ডিজিটাল মার্কেটিং
+              </Link>
+              <Link href="/courses/fine-arts-technology">
+                ফাইন আর্টস (<span className="font-sans">১</span> বছর মেয়াদী)
+              </Link>
+              <Link href="/courses/computer-technology-ict">
                 কম্পিউটার টেকনোলজি (<span className="font-sans">১</span> বছর
-                মেয়াদী)
-              </p>
+                মেয়াদী)
+              </Link>
+              <Link href="/courses/spoken-english">স্পোকেন ইংলিশ</Link>
+              <Link href="/courses/japanese-language">জাপানিজ ভাষা</Link>
             </div>
           </div>
         </div>
